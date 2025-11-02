@@ -78,7 +78,7 @@ Clone the repo and run locally:
 
 ```bash
 # Clone repository
-git clone https://github.com/mdsahilkhan2001/My-Portfolio
+git clone https://github.com/mdsahilkhan2001/Modern-portfolio-by-me
 
 cd My-portfolio
 
