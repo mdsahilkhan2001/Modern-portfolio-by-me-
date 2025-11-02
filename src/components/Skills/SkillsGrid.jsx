@@ -1,6 +1,6 @@
  import React, { useState, useEffect, useRef } from 'react';
 
-// Skills data with correct public folder paths
+// Skills data with correct public folder paths - Removed Canva, PhotoShop, and Illustrator
 const skills = [
   { name: "React", icon: "/icons/react.png" },
   { name: "Node.js", icon: "/icons/node.png" },
@@ -18,10 +18,7 @@ const skills = [
   { name: "Power BI", icon: "/icons/powerbi.jpeg" },
   { name: "Tableau", icon: "/icons/tableou.png" },
   { name: "Excel", icon: "/icons/excel.jpeg" },
-  { name: "Machine Learning", icon: "/icons/ml.png" },
-  { name: "Canva", icon: "/icons/canva.png" },
-  { name: "PhotoShop", icon: "/icons/ps.jpeg" },
-  { name: "Illustrator", icon: "/icons/il.png" }
+  { name: "Machine Learning", icon: "/icons/ml.png" }
 ];
 
 // Enhanced SkillCard Component
@@ -47,10 +44,7 @@ function SkillCard({ skill, index = 0 }) {
     "Power BI": 75,
     "Tableau": 78,
     "Excel": 85,
-    "Machine Learning": 70,
-    "Canva": 88,
-    "PhotoShop": 75,
-    "Illustrator": 75,
+    "Machine Learning": 70
   };
 
   const proficiency = skillLevels[skill.name] || 75;
@@ -175,28 +169,7 @@ function SkillCard({ skill, index = 0 }) {
         text: "text-purple-600 dark:text-purple-400",
         border: "border-purple-200 dark:border-purple-800",
         shadow: "shadow-purple-500/25"
-      },
-      "Canva": {
-        gradient: "from-purple-400 via-blue-400 to-cyan-400",
-        bg: "bg-purple-50 dark:bg-purple-900/20",
-        text: "text-purple-600 dark:text-purple-400",
-        border: "border-purple-200 dark:border-purple-800",
-        shadow: "shadow-purple-500/25"
-      },
-      "PhotoShop": {
-        gradient: "from-blue-600 to-blue-800",
-        bg: "bg-blue-50 dark:bg-blue-900/20",
-        text: "text-blue-600 dark:text-blue-400",
-        border: "border-blue-200 dark:border-blue-800",
-        shadow: "shadow-blue-500/25"
-      },
-      "Illustrator": {
-        gradient: "from-orange-600 to-orange-800",
-        bg: "bg-orange-50 dark:bg-orange-900/20",
-        text: "text-orange-600 dark:text-orange-400",
-        border: "border-orange-200 dark:border-orange-800",
-        shadow: "shadow-orange-500/25"
-      },
+      }
     };
     
     return classMap[skillName] || {
@@ -422,7 +395,7 @@ export default function SkillsGrid() {
   const [isInView, setIsInView] = useState(false);
   const ref = useRef(null);
 
-  // Enhanced categorization
+  // Enhanced categorization - Removed design category
   const skillCategories = {
     all: skills,
     frontend: skills.filter(skill => 
@@ -436,9 +409,6 @@ export default function SkillsGrid() {
     ),
     tools: skills.filter(skill => 
       ["Power BI", "Tableau", "Excel", "Machine Learning"].includes(skill.name)
-    ),
-    design: skills.filter(skill => 
-      ["Canva", "PhotoShop", "Illustrator"].includes(skill.name)
     )
   };
 
